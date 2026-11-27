@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luiz Fellipe – Artista 3D</title>
+  <meta name="description" content="Portfólio de modelagem e cenários 3D.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- three.js carregado direto do CDN (precisa de servidor local, veja instruções) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav__logo" href="#inicio">Seu Nome</a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO: o cenário 3D fica preso na tela enquanto você rola, e a câmera percorre o modelo -->
+    <section class="hero" id="inicio">
+      <div class="hero__sticky">
+        <canvas id="scene" aria-label="Cenário 3D interativo" role="img"></canvas>
+
+        <div class="hero__text">
+          <h1>Cenários 3D<br>feitos à mão<br>no Blender.</h1>
+          <p>Role a página para entrar no cenário.</p>
+          <a class="btn" href="#projetos">Ver projetos</a>
+        </div>
+
+        <div class="hero__progress" aria-hidden="true"><span></span></div>
+
+        <div class="loader" id="loader" role="status">
+          <p>Carregando cenário</p>
+          <div class="loader__bar"><span id="loader-fill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE (fundo branco para contraste) -->
+    <section class="about" id="sobre">
+      <div class="wrap about__grid">
+        <h2>Sobre</h2>
+        <div>
+          <p class="about__lead">Sou [seu nome], artista 3D. Crio cenários e objetos no Blender e levo para a web com three.js.</p>
+          <p>Escreva aqui 2 ou 3 frases sobre você: há quanto tempo trabalha com 3D, o que mais gosta de modelar e o tipo de trabalho que procura.</p>
+        </div>
+        <ul class="tools" aria-label="Ferramentas">
+          <li>Blender</li>
+          <li>three.js</li>
+          <li>Substance Painter</li>
+          <li>HTML, CSS e JavaScript</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJETOS: cada .media pode receber imagem, vídeo ou um modelo 3D -->
+    <section class="projects" id="projetos">
+      <div class="wrap">
+        <h2>Projetos</h2>
+
+        <div class="grid">
+          <article class="card card--wide">
+            <div class="media">
+              <!-- Opção A: imagem -->
+              <!-- <img src="img/projeto-1.jpg" alt="Descrição do render" loading="lazy"> -->
+
+              <!-- Opção B: vídeo turntable -->
+              <!-- <video src="img/projeto-1.mp4" autoplay muted loop playsinline></video> -->
+
+              <!-- Opção C: modelo 3D interativo (adicione o script do model-viewer no fim do body) -->
+              <!-- <model-viewer src="models/projeto-1.glb" camera-controls auto-rotate></model-viewer> -->
+
+              <span class="media__empty">Mídia do projeto 1</span>
+            </div>
+            <h3>Nome do projeto 1</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+          </article>
+
+          <article class="card">
+            <div class="media"><span class="media__empty">Mídia do projeto 2</span></div>
+            <h3>Nome do projeto 2</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+          </article>
+
+          <article class="card">
+            <div class="media"><span class="media__empty">Mídia do projeto 3</span></div>
+            <h3>Nome do projeto 3</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+          </article>
+
+          <article class="card card--wide">
+            <div class="media"><span class="media__empty">Mídia do projeto 4</span></div>
+            <h3>Nome do projeto 4</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO (fundo laranja) -->
+    <section class="contact" id="contato">
+      <div class="wrap">
+        <h2>Vamos trabalhar juntos?</h2>
+        <a class="contact__mail" href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
+        <ul class="contact__links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">ArtStation</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Seu Nome</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
