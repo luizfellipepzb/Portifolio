@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seu Nome – Programação e 3D</title>
+  <title>Luiz Fellipe – Programação e 3D</title>
   <meta name="description" content="Portfólio de projetos de programação e modelos 3D.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&family=Lexend:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="a11y.css">
+  <script src="a11y.js"></script>
 
   <!-- three.js (usado só no carrossel de modelos 3D). Precisa de servidor local, veja instruções. -->
   <script type="importmap">
@@ -22,9 +24,10 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="nav">
-    <a class="nav__logo" href="#inicio">Seu Nome</a>
+  <header class="nav" id="menu">
+    <a class="nav__logo" href="#inicio">Luiz Fellipe Pereira Zago Belem</a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
@@ -33,19 +36,18 @@
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <!-- INÍCIO -->
     <section class="hero" id="inicio">
       <div class="wrap hero__grid">
         <div class="hero__text">
           <h1>Programação e 3D, aprendendo na prática.</h1>
-          <p>Sou estudante do 2º semestre de [seu curso]. Aqui estão meus projetos de código e os modelos que crio no Blender.</p>
+          <p>Sou estudante do 2º semestre de Engenharia de Software. Aqui estão meus projetos de código e os modelos que crio no Blender.</p>
           <div class="hero__actions">
             <a class="btn" href="#projetos">Ver projetos</a>
             <a class="btn btn--ghost" href="#modelos">Modelos 3D</a>
           </div>
         </div>
-
 
       </div>
     </section>
@@ -55,8 +57,8 @@
       <div class="wrap about__grid">
         <h2>Sobre</h2>
         <div>
-          <p class="about__lead">Sou [seu nome], estudante do 2º semestre. Gosto de unir programação e 3D para criar coisas que as pessoas possam ver e usar.</p>
-          <p>Escreva aqui 2 ou 3 frases: o que você já aprendeu, o que está estudando agora e o que quer fazer nos próximos semestres.</p>
+          <p class="about__lead">Sou estudante do 2º semestre. Gosto de unir programação e 3D para criar coisas que as pessoas possam ver e usar.</p>
+          <p>Muito interesado em desempenho, boas praticas, novos conhecimentos e não tenho medo de recomeçar.</p>
         </div>
         <ul class="tools" aria-label="Tecnologias">
           <li>HTML</li>
@@ -103,7 +105,7 @@
             <div class="media"><span class="media__empty">Print ou vídeo do projeto 3</span></div>
             <h3>Nome do projeto 3</h3>
             <p>Uma linha explicando o que é e o que você fez.</p>
-            <ul class="tags"><li>C</li></ul>
+            <!-- <ul class="tags"><li>C</li></ul> TAGS DO PREJETO--> 
             <p class="card__links"><a href="#">Código</a></p>
           </article>
 
@@ -111,7 +113,7 @@
             <div class="media"><span class="media__empty">Print ou vídeo do projeto 4</span></div>
             <h3>Nome do projeto 4</h3>
             <p>Uma linha explicando o que é e o que você fez.</p>
-            <ul class="tags"><li>Tecnologias usadas</li></ul>
+            <!-- <ul class="tags"><li>Tecnologias usadas</li></ul> TAGS DO PREJETO-->
             <p class="card__links"><a href="#">Código</a> <a href="#">Demonstração</a></p>
           </article>
         </div>
@@ -149,16 +151,17 @@
     <section class="contact" id="contato">
       <div class="wrap">
         <h2>Vamos conversar?</h2>
-        <a class="contact__mail" href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
+        <a class="contact__mail" href="mailto:seuemail@exemplo.com">luizfellipepzb@gmail.com</a>
         <ul class="contact__links">
           <li><a href="#">GitHub</a></li>
           <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">ArtStation</a></li>
         </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="rodape" tabindex="-1">
     <p>© 2026 Luiz Fellipe Pereira Zago Belem</p>
   </footer>
 

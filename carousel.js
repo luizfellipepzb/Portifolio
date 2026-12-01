@@ -7,7 +7,7 @@ import { MODELS } from "./models.js";
 const ORANGE = 0xff5a00;
 const DEFAULT_SIZE = { objeto: 4, cenario: 10 };
 const TYPE_LABEL = { objeto: "Objeto", cenario: "Cenário" };
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isPaused = () => document.documentElement.classList.contains("a11y-pause"); // vem do painel de acessibilidade
 
 const $ = (id) => document.getElementById(id);
 const carouselEl = $("carousel");
@@ -131,7 +131,7 @@ function frameCamera(m, holder) {
   controls.minDistance = s * 0.3;
   controls.maxDistance = s * 3;
   controls.autoRotateSpeed = m.type === "cenario" ? 0.4 : 1.2;
-  controls.autoRotate = !reduceMotion;
+  controls.autoRotate = !isPaused();
   controls.update();
 }
 
@@ -214,5 +214,7 @@ new ResizeObserver(() => {
   controls.update();
   renderer.render(scene, camera);
 })();
+
+document.addEventListener("a11y:pause", (e) => { controls.autoRotate = !e.detail.paused; });
 
 show(0);
