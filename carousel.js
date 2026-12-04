@@ -38,7 +38,33 @@ scene.add(rim);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.enablePan = false;
+
+controls.enableZoom = false; // <-- DESATIVA o zoom nativo que está estourando os limites
+
 controls.addEventListener("start", () => (controls.autoRotate = false)); // para de girar quando a pessoa pega o modelo
+
+canvas.addEventListener(
+  "wheel",
+  (e) => {
+    e.preventDefault();
+    if (e.deltaY === 0) return;
+
+    // Limita o deltaY para que um giro rápido não multiplique o zoom
+    const direcao = Math.sign(e.deltaY); // +1 (afastar) ou -1 (aproximar)
+    const fator = direcao > 0 ? 1.07 : 0.93; // 7% por pulso (ajuste entre 1.03 e 1.12 conforme preferir)
+
+    const offset = camera.position.clone().sub(controls.target);
+    const novaDist = THREE.MathUtils.clamp(
+      offset.length() * fator,
+      controls.minDistance,
+      controls.maxDistance
+    );
+
+    offset.setLength(novaDist);
+    camera.position.copy(controls.target).add(offset);
+  },
+  { passive: false }
+);
 
 /* ---------- Carregamento e enquadramento ---------- */
 const draco = new DRACOLoader();
@@ -124,16 +150,24 @@ async function getModel(i) {
 }
 
 function frameCamera(m, holder) {
-  const s = holder.userData.size;
-  const dist = m.type === "cenario" ? s * 1.15 : s * 1.6;
+  const size = holder.userData.size;
+  const dist = m.type === "cenario" ? size * 1.15 : size * 1.6;
   camera.position.set(0.6, 0.4, 0.7).setLength(dist);
   controls.target.set(0, 0, 0);
-  controls.minDistance = s * 0.3;
-  controls.maxDistance = s * 3;
+
+  controls.minDistance = size * 0.35;
+  controls.maxDistance = size * 3.5;
+  /* ---------- Eu tentando mudar zoom da camera ---------- */
+  controls.minZoom = 0.2;
+  controls.maxZoom = 5;
+  controls.zoomSpeed = 0.1;
+  /* ---------- Eu tentando mudar zoom da camera ---------- */
   controls.autoRotateSpeed = m.type === "cenario" ? 0.4 : 1.2;
   controls.autoRotate = !isPaused();
   controls.update();
 }
+
+
 
 /* ---------- Interface: textos, abas e navegação ---------- */
 const tabsEl = $("tabs");
