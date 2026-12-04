@@ -164,7 +164,7 @@ html.a11y-pause *::after {
 .a11y-panel[hidden] { display: none; }
 
 .a11y-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.a11y-title { font: 800 26px/1.1 var(--font-display); margin: 0; }
+.a11y-title { font: 800 20px/1.1 var(--font-display); margin: 0; }
 
 .a11y-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .a11y-group h3 { font: 800 18px/1.2 var(--font-display); margin: 0 0 4px; }

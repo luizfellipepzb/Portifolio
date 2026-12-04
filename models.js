@@ -13,18 +13,19 @@
 export const MODELS = [
   {
     type: "cenario",
-    title: "Nome do cenário 1",
+    title: "Desktop",
     description: "Explique em uma ou duas frases o que é este cenário e o que você fez nele.",
-    file: "models/cenario-1.glb",
-    tools: ["Blender", "Cycles"],
+    file: "models/juntando tudo 5.5.glb",
+    tools: ["Blender", "Image Texture", "Procedural Nodes"],
   },
   {
     type: "objeto",
-    title: "Nome do objeto 1",
+    title: "Modelo Humano",
     description: "Explique em uma ou duas frases o que é este objeto e como foi modelado.",
-    file: "models/objeto-1.glb",
-    tools: ["Blender", "Substance Painter"],
+    file: "models/Modelo_Humano_Portifolio.glb",
+    tools: ["Blender"],
   },
+  /*
   {
     type: "cenario",
     title: "Nome do cenário 2",
@@ -32,6 +33,7 @@ export const MODELS = [
     file: "models/cenario-2.glb",
     tools: ["Blender"],
   },
+
   {
     type: "objeto",
     title: "Nome do objeto 2",
@@ -39,4 +41,6 @@ export const MODELS = [
     file: "models/objeto-2.glb",
     tools: ["Blender"],
   },
+  */
 ];
+
