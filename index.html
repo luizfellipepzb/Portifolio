@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luiz Fellipe – Programação e 3D</title>
+  <meta name="description" content="Portfólio de projetos de programação e modelos 3D.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Manrope:wght@400;500;700&family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="a11y.css">
+  <script src="a11y.js"></script>
+
+  <!-- three.js (usado só no carrossel de modelos 3D). Precisa de servidor local, veja instruções. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav" id="menu">
+    <a class="nav__logo" href="#inicio">Luiz Fellipe Pereira Zago Belem</a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#modelos">Modelos 3D</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1>Programação e 3D, aprendendo na prática.</h1>
+          <p>Sou estudante do 2º semestre de Engenharia de Software. Aqui estão meus projetos de código e os modelos que crio no Blender.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#projetos">Ver projetos</a>
+            <a class="btn btn--ghost" href="#modelos">Modelos 3D</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOBRE (fundo branco) -->
+    <section class="about" id="sobre">
+      <div class="wrap about__grid">
+        <h2>Sobre</h2>
+        <div>
+          <p class="about__lead">Sou estudante do 2º semestre. Gosto de unir programação e 3D para criar coisas que as pessoas possam ver e usar.</p>
+          <p>Muito interesado em desempenho, boas praticas, novos conhecimentos e não tenho medo de recomeçar.</p>
+        </div>
+        <ul class="tools" aria-label="Tecnologias">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Git</li>
+          <li>Blender</li>
+          <li>three.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJETOS: copie um <article class="card"> para adicionar um projeto novo -->
+    <section class="projects" id="projetos">
+      <div class="wrap">
+        <h2>Projetos</h2>
+
+        <div class="grid">
+          <article class="card card--wide">
+            <div class="media">
+              <!-- Opção A: imagem (print do projeto) -->
+              <!-- <img src="img/projeto-1.jpg" alt="Tela do projeto 1" loading="lazy"> -->
+
+              <!-- Opção B: vídeo ou GIF mostrando o projeto funcionando -->
+              <!-- <video src="img/projeto-1.mp4" autoplay muted loop playsinline></video> -->
+
+              <span class="media__empty">Print ou vídeo do projeto 1</span>
+            </div>
+            <h3>Nome do projeto 1</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+            <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            <p class="card__links"><a href="#">Código</a> <a href="#">Demonstração</a></p>
+          </article>
+
+          <article class="card">
+            <div class="media"><span class="media__empty">Print ou vídeo do projeto 2</span></div>
+            <h3>Nome do projeto 2</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+            <ul class="tags"><li>Python</li></ul>
+            <p class="card__links"><a href="#">Código</a></p>
+          </article>
+
+          <article class="card">
+            <div class="media"><span class="media__empty">Print ou vídeo do projeto 3</span></div>
+            <h3>Nome do projeto 3</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+            <!-- <ul class="tags"><li>C</li></ul> TAGS DO PREJETO--> 
+            <p class="card__links"><a href="#">Código</a></p>
+          </article>
+
+          <article class="card card--wide">
+            <div class="media"><span class="media__empty">Print ou vídeo do projeto 4</span></div>
+            <h3>Nome do projeto 4</h3>
+            <p>Uma linha explicando o que é e o que você fez.</p>
+            <!-- <ul class="tags"><li>Tecnologias usadas</li></ul> TAGS DO PREJETO-->
+            <p class="card__links"><a href="#">Código</a> <a href="#">Demonstração</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELOS 3D: carrossel alimentado pelo arquivo models.js -->
+    <section class="models" id="modelos">
+      <div class="wrap">
+        <h2>Modelos 3D</h2>
+
+        <div class="carousel" id="carousel" aria-roledescription="carrossel" aria-label="Modelos 3D">
+          <div class="stage">
+            <canvas id="stage-canvas" aria-label="Visualizador do modelo 3D"></canvas>
+            <div class="stage__loading" id="stage-loading"><span id="stage-fill"></span></div>
+            <button class="arrow arrow--prev" id="prev" type="button" aria-label="Modelo anterior">&#8249;</button>
+            <button class="arrow arrow--next" id="next" type="button" aria-label="Próximo modelo">&#8250;</button>
+            <p class="stage__hint">Arraste para girar. Use a rolagem para dar zoom.</p>
+          </div>
+
+          <div class="info" aria-live="polite">
+            <p class="info__type" id="info-type"></p>
+            <h3 id="info-title"></h3>
+            <p class="info__desc" id="info-desc"></p>
+            <ul class="tools" id="info-tools"></ul>
+            <p class="info__count" id="info-count"></p>
+          </div>
+
+          <div class="tabs" id="tabs" role="tablist" aria-label="Escolher modelo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO (fundo laranja) -->
+    <section class="contact" id="contato">
+      <div class="wrap">
+        <h2>Vamos conversar?</h2>
+        <a class="contact__mail" href="mailto:seuemail@exemplo.com">luizfellipepzb@gmail.com</a>
+        <ul class="contact__links">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">ArtStation</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="rodape" tabindex="-1">
+    <p>© 2026 Luiz Fellipe Pereira Zago Belem</p>
+  </footer>
+
+  <script type="module" src="carousel.js"></script>
+</body>
+</html>

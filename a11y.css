@@ -1,0 +1,223 @@
+/* =========================================================
+   ACESSIBILIDADE
+   O painel usa px (e não rem) de propósito: assim ele não
+   muda de tamanho quando a pessoa aumenta a fonte da página.
+   ========================================================= */
+
+/* ---------- Ajustes gerais ---------- */
+html { scroll-padding-top: 5rem; }
+.nav { flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+main:focus, .footer:focus { outline: none; }
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10002;
+  background: var(--orange);
+  color: var(--black);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  transition: top 0.15s;
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- Contraste ---------- */
+html[data-contrast="dark"] { --gray: #d0d0d0; --line: #808080; color-scheme: dark; }
+html[data-contrast="light"] {
+  --black: #ffffff;
+  --white: #000000;
+  --orange: #b33a00;
+  --gray: #4a4a4a;
+  --line: #767676;
+  --surface: #f2f2f2;
+  color-scheme: light;
+}
+html[data-contrast="gray"] { filter: grayscale(1); --gray: #d0d0d0; --line: #808080; }
+
+html[data-contrast] .nav {
+  mix-blend-mode: normal;
+  background: var(--black);
+  color: var(--white);
+  border-bottom: 1px solid var(--white);
+}
+html[data-contrast] .stage__hint { color: #e6e6e6; }
+
+/* nos modos escuro e claro, todas as seções seguem o mesmo fundo */
+html[data-contrast="dark"] :is(.about, .contact),
+html[data-contrast="light"] :is(.about, .contact) {
+  background: var(--black);
+  color: var(--white);
+  border-top: 1px solid var(--white);
+}
+html[data-contrast="dark"] .tools li,
+html[data-contrast="light"] .tools li { border-color: var(--white); }
+html[data-contrast="dark"] .contact__mail,
+html[data-contrast="light"] .contact__mail { border-bottom-color: var(--orange); }
+html[data-contrast="dark"] .contact__mail:hover,
+html[data-contrast="light"] .contact__mail:hover { background: var(--orange); color: var(--black); }
+html[data-contrast="dark"] .contact__links a,
+html[data-contrast="light"] .contact__links a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Espaçamento do texto ---------- */
+html.a11y-lh :is(.nav, main, .footer) * { line-height: var(--a11y-lh) !important; }
+html.a11y-lh :is(.nav, main, .footer) :is(h1, h2, h3) { line-height: calc(var(--a11y-lh) * 0.7) !important; }
+html.a11y-ws :is(.nav, main, .footer) * { word-spacing: var(--a11y-ws) !important; }
+html.a11y-ls :is(.nav, main, .footer) * { letter-spacing: var(--a11y-ls) !important; }
+
+/* ---------- Fonte legível ---------- */
+/* Para usar a OpenDyslexic de verdade, coloque os arquivos .woff2 na pasta fonts/ */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: local("OpenDyslexic"), local("OpenDyslexic Regular"), url("fonts/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: local("OpenDyslexic Bold"), url("fonts/OpenDyslexic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+html[data-font="sans"] { --a11y-font: Arial, "Helvetica Neue", Helvetica, Verdana, sans-serif; }
+html[data-font="dislexia"] { --a11y-font: "OpenDyslexic", "Lexend", Verdana, sans-serif; }
+html[data-font] body,
+html[data-font] body :not(.code, .code *) { font-family: var(--a11y-font) !important; }
+
+/* ---------- Destaque de links e botões ---------- */
+html.a11y-links :is(.nav, main, .footer) a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+html.a11y-links :is(.nav, main, .footer) :is(a, button) {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--black);
+}
+html.a11y-links :is(.nav, main, .footer) :is(a, button):focus-visible {
+  outline: 4px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* ---------- Cursor ampliado ---------- */
+html[data-cursor],
+html[data-cursor] * { cursor: var(--a11y-cursor) !important; }
+
+/* ---------- Pausar animações ---------- */
+html.a11y-pause *,
+html.a11y-pause *::before,
+html.a11y-pause *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Guia de leitura ---------- */
+.a11y-guide { position: fixed; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 9999; will-change: transform; }
+.a11y-guide[hidden] { display: none; }
+.a11y-guide.is-line {
+  height: 8px;
+  background: var(--orange);
+  box-shadow: 0 0 0 2px var(--black), 0 0 0 3px var(--white);
+}
+.a11y-guide.is-mask {
+  height: 80px;
+  border-block: 3px solid var(--orange);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.72);
+}
+
+/* ---------- Botão flutuante e painel ---------- */
+.a11y-root, .a11y-root * { box-sizing: border-box; }
+.a11y-root { font-family: var(--font-body); font-size: 16px; line-height: 1.45; }
+
+.a11y-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: var(--black);
+  border: 3px solid var(--white);
+  cursor: pointer;
+}
+.a11y-toggle:hover { background: var(--white); }
+.a11y-toggle svg { width: 30px; height: 30px; }
+
+.a11y-panel {
+  position: fixed;
+  z-index: 10001;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(420px, 100vw);
+  overflow-y: auto;
+  background: var(--black);
+  color: var(--white);
+  border-right: 3px solid var(--orange);
+  padding: 20px 20px 28px;
+}
+.a11y-panel[hidden] { display: none; }
+
+.a11y-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.a11y-title { font: 800 20px/1.1 var(--font-display); margin: 0; }
+
+.a11y-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.a11y-group h3 { font: 800 18px/1.2 var(--font-display); margin: 0 0 4px; }
+.a11y-group > p { color: var(--gray); font-size: 14px; margin: 0 0 8px; }
+
+.a11y-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
+.a11y-row--col { display: block; }
+.a11y-label { font-weight: 700; }
+.a11y-row--col .a11y-label { display: block; margin-bottom: 6px; }
+
+.a11y-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--gray);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+.a11y-btn:hover { border-color: var(--orange); }
+.a11y-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.a11y-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+
+.a11y-seg, .a11y-step { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.a11y-out { min-width: 72px; text-align: center; font-weight: 700; }
+
+.a11y-switch { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; }
+.a11y-switch::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  line-height: 1;
+}
+.a11y-switch[aria-pressed="true"]::before { content: "\2713"; }
+
+.a11y-keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 8px 0 10px; align-items: center; }
+.a11y-keys dt { white-space: nowrap; }
+.a11y-keys dd { margin: 0; color: var(--gray); font-size: 14px; }
+.a11y-root kbd {
+  font: 700 13px ui-monospace, Menlo, Consolas, monospace;
+  border: 1px solid var(--white);
+  border-bottom-width: 3px;
+  padding: 1px 6px;
+}
+.a11y-note { color: var(--gray); font-size: 14px; margin: 0 0 8px; }
+.a11y-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+.a11y-reset { width: 100%; margin-top: 20px; border-color: var(--white); }
+
+.a11y-root :focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.a11y-btn[aria-pressed="true"]:focus-visible { outline-color: var(--white); box-shadow: 0 0 0 6px var(--black); }
